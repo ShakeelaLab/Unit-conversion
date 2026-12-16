@@ -8,36 +8,35 @@
 // 20 liters = 5.284 gallons | 20 gallons = 75.708 liters
 // 20 kilos = 44.092 pounds | 20 pounds = 9.072 kilos
 
-const btnEl = document.querySelector(".button-convert");
+const convertBtn = document.querySelector(".convert-btn");
 const contentElOne = document.querySelector(".outcome-length");
 const contentElTwo = document.querySelector(".outcome-volume");
 const contentElThree = document.querySelector(".outcome-mass");
 const inputEl = document.querySelector(".input-section");
 
-btnEl.addEventListener("click", function() {
+const meterToFeet =  3.281
+const literToGallon =  0.264
+const kiloToPound =  2.204
+
+convertBtn.addEventListener("click", function() {
     if(inputEl.value === "") {
     } else {
-        const inputValue = Number(inputEl.value);
-        const resultLength =
-            `${inputValue} meters = 
-        ${(inputValue * 3.281).toFixed(3)} feet | 
-        ${inputValue} feet = 
-        ${(inputValue / 3.281).toFixed(3)} meters`;
-        contentElOne.textContent = resultLength;
+        const baseValue = Number(inputEl.value);
 
-        const resultVolume =
-            `${inputValue} liters = 
-        ${(inputValue * 0.264).toFixed(3)} gallons | 
-        ${inputValue} gallons = 
-        ${(inputValue / 0.264).toFixed(3)} liters`;
-        contentElTwo.textContent = resultVolume
+        contentElOne.textContent = `${baseValue} meters = 
+        ${(baseValue * 3.281).toFixed(3)} feet | 
+        ${baseValue} feet = 
+        ${(baseValue / 3.281).toFixed(3)} meters`;
 
-        const resultMass =
-            `${inputValue} kilos = 
-        ${(inputValue * 2.204).toFixed(3)} pounds | 
-        ${inputValue} pounds = 
-        ${(inputValue / 2.204).toFixed(3)} kilos`;
-        contentElThree.textContent = resultMass
+        contentElTwo.textContent = `${baseValue} liters = 
+        ${(baseValue * 0.264).toFixed(3)} gallons | 
+        ${baseValue} gallons = 
+        ${(baseValue / 0.264).toFixed(3)} liters`;
+
+        contentElThree.textContent = `${baseValue} kilos = 
+        ${(baseValue * 2.204).toFixed(3)} pounds | 
+        ${baseValue} pounds = 
+        ${(baseValue / 2.204).toFixed(3)} kilos`;
 
         inputEl.value = ""
     }
